@@ -1,0 +1,11 @@
+Python 3.12.10; independent scalar reconstruction of Q12: PASS
+Displayed scalar identity = Q12 form on 12 basis and 66 pair-sum evaluations: PASS
+G8 action: order=8, patterns=16, orbit sizes=[2, 2, 4, 8], Orbit 4 stabilizer=2: PASS
+Canonical cones: 8 x 255 = 2040 exact KKT faces: PASS
+All compatible patterns and order cones: 36 x 255 = 9180 exact KKT faces: PASS
+Singular principal faces were counted and skipped exactly as the proved minimal-support KKT criterion requires.
+Canonical 8 cones: 1827 invertible faces; 213 singular faces; no all-negative Cramer's vector.
+Finite center correction: 192 cases; maximum reduced bound=-8; strict in every case: PASS
+Asymptotic F1 sharpness leading ratio: 15/450 = 1/30: PASS
+Source certificate comparison: all 8 matrices and invertible/singular face counts match; 192-case summary matches: PASS
+Wrote extremal_exact_results.json and extremal_pair_deficit_table.csv

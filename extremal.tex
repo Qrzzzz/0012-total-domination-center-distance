@@ -1,0 +1,405 @@
+\section{The four-dominator case}\label{sec:extremal}
+
+Assume \(G\) is \(C_4\)-free and \(\gamma_t=r=4\). Use the
+matching \(D=\{a_1,b_1,a_2,b_2\}\) and the two clusters of
+Lemma~\ref{lem:quotient}. On each side, separate the exclusive
+neighbors of the two hubs and their common neighbors. Call the
+four exclusive parts \(A_1,B_1,A_2,B_2\), in that order.
+Every exclusive part has induced maximum degree one, because
+two neighbors of one of its vertices would make a four-cycle
+through the hub. Edges between the two exclusive parts of the
+same side, or between the common and exclusive neighbors, also
+form four-cycles. The common-neighbor set has size at most one.
+There are no hub-to-opposite-side edges, since the two matching
+edges have distance 3.
+
+A cross-edge at a common neighbor would put all four hubs
+within distance 2 of its opposite endpoint, contradicting \(r=4\).
+Thus a common neighbor has exactly the two hub neighbors. No
+exclusive vertex has two cross-neighbors. If they have the same
+hub, they form a four-cycle with that vertex and the hub. If
+they have different hubs, all four hubs are within 2 of that
+vertex and its eccentricity is at most 3. The cross-edges
+therefore form a single matching.
+
+Every cross-matched vertex is central, since all four hubs
+are within distance 3. Any other central exclusive vertex
+must have a cross-matched neighbor in its own part. Otherwise
+it and its possible within-part mate form a branch attached to
+its hub alone. A vertex at distance at least 4 from the hub
+then has distance at least 5 from the branch vertex. The
+remaining central exclusive vertices are therefore degree-two
+triangle partners of cross-matched vertices.
+
+\subsection{Counting the central core}
+
+Index a cross-matching edge by the row of its left hub and
+column of its right hub. The counts for types \(11,12,21,22\)
+are \(a,b,c,d\). In each type count the left and right
+triangle partners separately:
+\[
+\begin{array}{c|c|cc}
+\text{type}&\text{matched pairs}&\text{left partners}&\text{right partners}\\ \hline
+11&a&x_{11}&z_{11}\\
+12&b&x_{12}&w_{12}\\
+21&c&y_{21}&z_{21}\\
+22&d&y_{22}&w_{22}
+\end{array}
+\]
+Each partner count is at most its row's number of matched
+pairs, since the same-part pairs are matchings. These give
+eight matched blocks and eight partner blocks, covering the
+central core outside the hubs and common neighbors.
+Write \(X=x_{11}+x_{12}\), \(Y=y_{21}+y_{22}\),
+\(Z=z_{11}+z_{21}\), \(W=w_{12}+w_{22}\),
+\(J=a+b+c+d\), \(P=X+Y+Z+W\), and \(N=2J+P\).
+Connectedness gives \(J\ge1\).
+
+There are four incompatibilities:
+\[
+x_{11}w_{22}=x_{12}z_{21}=y_{21}w_{12}=y_{22}z_{11}=0 .
+\]
+For example, take a partner \(x\) of type \(11\) on the left
+and a partner \(w\) of type \(22\) on the right. Their neighbor
+sets are \(\{a_1,p\}\), \(\{b_2,v\}\) with \(p\) matched to
+the \(a_2\)-part and \(v\) matched from the \(b_1\)-part.
+The pairs \(a_1,b_2\), \(a_1,v\), and \(p,b_2\) are at distance
+at least 3 by exclusivity and the matching rule. Also
+\(p,v\) are neither adjacent nor have a common neighbor:
+their neighbors are their own hubs, their separate cross-mates,
+and the two separate triangle partners. Hence \(x,w\) are
+at distance at least 5, contradicting centrality. The other
+cases are relabelings.
+
+For center-pair excess relative to distance 3, same-part pairs
+contribute at most \(-1\), while same-side pairs from different
+parts contribute at most zero. Across the sides, either matched
+endpoint supplies a path of length at most 3 whenever its
+cross-mate belongs to the other endpoint's part. All remaining
+cross-pairs contribute at most 1. The baseline cross count is
+\[
+2ad+2bc+X(c+d)+Y(a+b)+Z(b+d)+W(a+c)+(X+Y)(Z+W).
+\]
+Subtract the four within-part binomial counts. The quadratic
+part of the resulting upper bound, after collecting terms, is
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+Q={}&(X+Y)(Z+W)-(a+d)(b+c)-XY-ZW\\
+ &-\tfrac12(a+b-c-d+X-Y)^2
+  -\tfrac12(a+c-b-d+Z-W)^2 .
+\end{aligned}
+\end{equation}
+The within-part binomials give the linear term \(N/2\).
+Subtract a further \(2J\) for matched pairs (distance 1
+instead of 3), and \(2P\) for partner--mate edges (1 instead
+of 2) and partner-to-cross-mate pairs (2 instead of 3). If
+both endpoints of a matching edge have partners, their partners
+are at distance at most 3 rather than 4. Let \(o\) count these
+overlaps. The core excess \(E_0\) therefore satisfies
+\begin{equation}\label{eq:core}
+E_0\le Q-J-\tfrac32P-o,\qquad
+o\ge\sum_{\rm types}\max(0,\text{left count}+\text{right count}-\text{matched count}).
+\end{equation}
+
+\subsection{The exceptional center vertices}
+
+The two common neighbors, when both exist, are at distance 5,
+so at most one is central. Put \(h\) for the number of central
+hubs and common neighbors. Every such exceptional vertex has
+nonpositive aggregate excess against the core. On its own
+side the \(J\) matched vertices are within 2. On the opposite
+side all matched vertices are within 3, using their cross-mates.
+The at most \(J\) opposite triangle partners are at distance
+at most 4 since both vertices are central. The same-side
+partners give no positive contribution. Within a side the
+central exceptional vertices form a clique. The two side
+counts satisfy \(l\le3\) and \(r'\le2\) after reflection.
+Their total pair excess \(\eta\) obeys
+\[
+\eta\le lr'-2\binom l2-2\binom{r'}2\le1,\qquad
+\eta=0\quad\hbox{if }h\le1 .
+\]
+
+If there are no central triangle partners then \(Q\le0\)
+by \eqref{eq:Q}, so \(S-3M\le -J+1\le0\). Therefore every
+violation contains a triangle partner, which supplies a
+triangle and a vertex of degree 2. This proves the stated
+girth, bipartite, and minimum-degree conclusions.
+
+\section{The sharp quantitative bound}\label{sec:sharp}
+
+\begin{lemma}\label{lem:quadratic}
+For the compatible nonnegative parameters above,
+\(Q\le N^2/60\). On the first two support orbits in
+Table~\ref{tab:orbits}, \(Q\le0\).
+\end{lemma}
+
+\begin{proof}
+Each incompatibility pairs disjoint parameters, so a maximal
+support chooses one from each of four pairs. The \(16\)
+choices are partitioned by the eight row/column/side symmetries
+as in Table~\ref{tab:orbits}. The symmetry action preserves
+\eqref{eq:Q} and \(N\). One can verify the table directly by
+applying row swap, column swap, and transposition to the listed
+representatives. Their orbit sizes sum to 16.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}cclc@{}}
+\toprule
+Orbit & Size & Partner variables allowed & Cones\\
+\midrule
+1&2&\(z_{11},w_{12},z_{21},w_{22}\)&1\\
+2&2&\(z_{11},x_{12},y_{21},w_{22}\)&1\\
+3&8&\(x_{11},z_{11},w_{12},z_{21}\)&2\\
+4&4&\(x_{11},x_{12},z_{11},w_{12}\)&4\\
+\bottomrule
+\end{tabular}
+\caption{Maximal supports and order cones for their representatives.}
+\label{tab:orbits}
+\end{table}
+
+For each type, order its allowed partner counts between zero
+and its matching count. Replace the ordered quantities by
+cumulative sums of nonnegative increments. For example
+\(0\le z_{11}\le x_{11}\le a\) is parameterized by
+\(z_{11}=u_1,\ x_{11}=u_1+u_2,\ a=u_1+u_2+u_3\).
+A type with no partners has its matching count as its
+single coordinate. Taking every order gives the eight
+cones, each a linear image of \(\mathbb R_{\ge0}^8\).
+In particular, the cone with \(x_{11}\le z_{11}\) and
+\(x_{12}\le w_{12}\) is included.
+Use the matrix of \(-2Q\) on the first two cones, and the
+matrix of \(N^2-60Q\) on the other six.
+
+For a real symmetric matrix \(A\), the form \(u^{\mathsf T}Au\)
+is nonnegative on the nonnegative orthant if and only if
+no invertible nonempty principal submatrix \(A_I\) has
+\(A_I^{-1}\mathbf 1\) strictly negative componentwise.
+Indeed, choose an inclusion-minimal simplex face with a
+negative minimum. The minimizer \(u\) is interior and
+satisfies \(A_Iu=\lambda\mathbf 1\), with \(\lambda<0\).
+If \(A_I\) has a nonzero kernel vector \(z\), multiplying
+by \(z^{\mathsf T}\) gives \(\mathbf1^{\mathsf T}z=0\).
+One can then move along \(z\) to the boundary at constant
+negative value, contradicting minimality. Thus
+\(A_I^{-1}\mathbf1=u/\lambda<0\). Conversely a strictly
+negative solution, normalized by its coordinate sum, is
+a simplex vector with negative value.
+
+The certificate reconstructs each integer matrix from the
+displayed polynomial by evaluation at coordinate vectors and
+their pairwise sums. It evaluates the condition just proved
+on all \(8(2^8-1)=2040\) nonempty faces using exact integer
+determinants and Cramer's rule. No invertible face has a
+strictly negative solution. The companion independent verifier
+also runs the face test without orbit compression. The tests
+are reproducible with the supplied standard-library code.
+\end{proof}
+
+For any violation, the preceding reduction gives
+\(\gamma_t=r=4\). Let \(E=S-3M\). Equations \eqref{eq:core}
+and Lemma~\ref{lem:quadratic}, together with the exceptional
+pair bounds, imply
+\[
+60(E-M/30)
+ \le -58J-89P+60\eta-4hJ-2hP-h(h-1).
+\]
+This follows by expanding \(2M=(N+h)(N+h-1)\).
+It is negative if \(h\le1\), since \(J\ge1\) and \(\eta=0\).
+If \(h\ge2\), it is at most \(60-58-8-2=-8\).
+This analytic finite step also agrees with the finite
+configuration check in the reproduction archive. Hence
+\(\Delta(G)<1/30\). The planar family of Section~\ref{sec:families}
+with \(t=4m,s=7m\) approaches \(1/30\), proving sharpness.
+
+\section{Minimum order and classification}\label{sec:minimum}
+
+\subsection{An exact bounded parameter problem}
+
+To classify all counterexamples of order at most 170,
+use the positive excess condition \(E>0\). The core bound
+and the exceptional bounds show that \(Q>0\), since \(J\ge1\).
+Lemma~\ref{lem:quadratic} rules out the first two support
+orbits. In the remaining representatives \(Y=0\) and
+\(X,Z+W>0\). A partner forces its own hub to be central.
+For a target other than the partner itself, a hub-to-mate
+edge can replace the first step from the partner to its mate
+without increasing length. For the partner itself the hub
+is at distance 1. Thus \(a_1\) is central, \(a_2\) is central
+if \(Z>0\), and \(b_2\) is central if \(W>0\).
+
+There must be at least two positive bridge types. If only one
+exists, relabel it as type \(11\), with \(a>0\). The quadratic
+reduces to
+\[
+XZ-\tfrac12(a+X)^2-\tfrac12(a+Z)^2
+=-a^2-a(X+Z)-\tfrac12(X-Z)^2<0.
+\]
+With two distinct positive types, any pair of opposite hubs
+is at distance at most 4. A bridge type either directly joins
+their parts or shares at least one of the two designated parts.
+Indeed only one type shares neither. In either case a route of
+length at most 4 follows.
+
+Consequently, if \(b_1\) is not central, some vertex on the right
+side outside \(D\) and the core is at distance at least 5 from it.
+If either right hub is not central, the same applies on the left
+side. The two witnesses are distinct if both are needed.
+For the central hub subset \(B\subseteq D\), this proves
+\begin{equation}\label{eq:order}
+n\ge N+4+\mathbf 1[b_1\notin B]
++\mathbf 1[\{a_2,b_2\}\not\subseteq B].
+\end{equation}
+Any central common neighbor contributes at most zero against the
+core. Its incident hub subset on its side includes at least one
+central hub, by \(X>0\) and \(Z+W>0\).
+The pair contributions with other exceptional vertices are at
+most \(-2+1+1=0\). We may omit its terms from the upper bound
+for \(E\), keeping \eqref{eq:order}.
+
+The four hub--core upper bounds \(g_v\), obtained from paths
+of lengths \(1,2,3,4\) through the hubs and cross-mates, are
+\[
+\begin{aligned}
+g_{a_1}&=-3(a+b)-2X-(c+d+Y)+z_{21}+w_{22},\\
+g_{b_1}&=-3(c+d)-2Y-(a+b+X)+z_{11}+w_{12},\\
+g_{a_2}&=-3(a+c)-2Z-(b+d+W)+x_{12}+y_{22},\\
+g_{b_2}&=-3(b+d)-2W-(a+c+Z)+x_{11}+y_{21}.
+\end{aligned}
+\]
+For example, from \(a_1\) there are \(a+b+X\) same-hub
+neighbors at distance 1 and \(c+d+Y\) in the other left group
+at distance 2. The \(a+b\) right-side matches connected to
+the \(a_1\)-part are within distance 2. Other right matches
+and right partners of types \(11,12\) are within distance 3.
+Only \(z_{21}+w_{22}\) may contribute \(+1\). The other three
+formulas are the corresponding relabelings.
+
+Among hubs in \(B\), a same-side pair contributes \(-2\).
+An opposite pair contributes 0 if its type is present and
+1 otherwise. These distances are exactly 3 and 4 respectively:
+the cross-edge route realizes distance 3 precisely for a
+present type, and the two-type argument above covers the
+other pairs. Let their sum be \(\theta_B\).
+Using the lower bound \(o_0\) for \(o\) from \eqref{eq:core},
+we get the exact necessary test
+\begin{equation}\label{eq:feasible}
+ Q-J-\tfrac32P-o_0+\sum_{v\in B}g_v+\theta_B\ge1 .
+\end{equation}
+The left side is an integer or half-integer upper bound on
+the integer \(E\).
+
+The included finite certificate enumerates the nonnegative
+integers in the two remaining supports subject to the partner
+capacity bounds, the hub implications, \eqref{eq:order} with
+right side at most 170, and \eqref{eq:feasible}. In particular
+\(2J+P\le166\) and \(P\ge2\), so \(J\le82\).
+The implementation uses integer arithmetic on twice
+\eqref{eq:feasible}. For fixed \(a,b,c,d\), let \(P_*\) be the
+smaller of \(166-2J\) and the sum of the partner capacities.
+Bound \(2Q\) by the smaller of \(\lfloor(2J+P_*)^2/30\rfloor\)
+and \(2\max X(Z+W)-2(a+d)(b+c)\), dropping the nonpositive
+squares and \(-2ZW\). The maximum is over the remaining
+capacities and \(X+Z+W\le P_*\). Fixing \(X\) further
+allows subtraction of the first square and use of the
+largest feasible \(Z+W\). The forced hub \(a_1\) contributes
+at most \(-3(a+b)-2X-d\). At least one of the two right
+hubs is forced, with contribution bounded by the larger of
+\(-3(a+c)-d-2\) and \(-3(b+d)-c-2\), as follows from the
+hub formulas and the positive partner count there.
+Other hub terms are nonpositive and \(\theta_B\le1\).
+At either pruning step, \(-2J-3P\) is bounded above using
+the smallest possible \(P\); the overlap term can be
+dropped. A remaining state is then tested with the full
+expression \eqref{eq:feasible} against the order bound.
+The companion archive contains the runnable enumeration and
+all survivors. This is an exhaustion of the necessary
+parameter region, rather than graph generation up to order 170.
+
+Up to the quotient symmetries, the only surviving parameters are
+\[
+\begin{array}{c|c|c|c|r}
+(a,b,c,d)&(x_{11},z_{11})&\text{other partners}& B
+&\text{upper excess}\\ \hline
+(21,0,0,40)&(21,21)&0&\{a_1,a_2\}&2\\
+(22,0,0,38)&(22,22)&0&\{a_1,a_2\}&4 .
+\end{array}
+\]
+In both rows the lower bound in \eqref{eq:order} is 170.
+The first row is realized by \(\Hp(21,40)\).
+
+\subsection{Reconstructing the graphs at order 170}
+
+In either row, the 164 core vertices and four hubs leave
+exactly two vertices. These are the required distance-five
+witnesses for \(b_2\) and \(b_1\) on opposite sides. The witness
+for \(b_2\) cannot be attached to \(b_1\): the type \(22\)
+bridges give \(d(b_1,b_2)=3\). It cannot be a common neighbor
+for the same reason. It is therefore an exclusive neighbor
+of \(a_1\). All the other vertices in that part have their
+within-part neighbor already fixed by the saturated partner
+counts. The extra vertex has no cross-edge, since it is
+noncentral. Thus it is a leaf at \(a_1\). By reflection the
+other is a leaf at \(a_2\).
+
+The reconstruction gives \(\Hp(a,d)\), with possible extra
+edges only within \(U=\{u_j\}\) or \(V=\{v_j\}\) of its
+type \(22\) bridges. Each added set is a matching. The same
+index pair \(\{i,j\}\) cannot occur in both, since the two
+new edges and the bridge edges \(u_i v_i,u_j v_j\) would be
+a four-cycle. Conversely these conditions suffice. A
+four-cycle using \(u_i u_j\) would need a three-edge route
+between its endpoints avoiding that edge. Inspecting their
+remaining neighbors \(b_1,v_i\) and \(b_1,v_j\) shows that
+the only possible route uses \(v_i v_j\); the case of a new
+edge in \(V\) is symmetric.
+
+For any fixed vertex outside \(U\cup V\), its original
+distance is constant on \(U\) and on \(V\) separately.
+Those distances are unchanged by the extra edges. To see
+this for the full distance function, it differs by at most
+one across every original edge and by zero across every
+new edge, so it still lower-bounds every new path length.
+The former eccentricity-four witnesses for vertices of
+\(U\cup V\) in the other path family remain at distance
+four. Consequently the radius and center are unchanged.
+The four hubs' disjoint neighborhoods continue to give
+\(\gamma_t=4\).
+
+An edge \(u_i u_j\) lowers the center sum by exactly 3:
+the pairs \(\{u_i,u_j\},\{u_i,v_j\},\{u_j,v_i\}\)
+each decrease by one. Indeed, original distances within
+one group \(U\) or \(V\) are 2 for distinct vertices, and
+across groups they are 1 for a bridge pair and 3 for
+different indices. A new length-two path between unmatched
+indices must use one of the two within-group edges incident
+with the bridge endpoints. The same index pair cannot be
+used by both new matchings, so these decreases are disjoint.
+Edges in \(V\) have the symmetric effect.
+
+For the first parameter row only the graph without any added
+edge still has positive excess. For the second row one may
+add at most one edge. All single-edge choices are isomorphic
+by permuting the type \(22\) routes and reflecting the two
+sides of the construction. Thus the three graphs, with
+271, 272, and 273 edges, are pairwise nonisomorphic and
+exhaust the minimum order. Their excesses are \(2,4,1\).
+The third graph is also planar: draw its added edge in the
+face between the first two parallel \(b\)-side routes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line width=.55pt,dot/.style={circle,fill=black,inner sep=1.45pt}]
+\node[dot,label=left:$b_1$] (b1) at (0,.70) {};
+\node[dot,label=right:$b_2$] (b2) at (7,.70) {};
+\node[dot,label=above:$u_1$] (u1) at (2,1.40) {};
+\node[dot,label=below:$u_2$] (u2) at (2,0) {};
+\node[dot,label=above:$v_1$] (v1) at (5,1.40) {};
+\node[dot,label=below:$v_2$] (v2) at (5,0) {};
+\draw (b1)--(u1)--(v1)--(b2)--(v2)--(u2)--(b1);
+\draw[dashed] (u1)--(u2);
+\end{tikzpicture}
+\caption{The extra edge in the 273-edge minimum-order graph.
+Only two of the \(38\) type-\(22\) routes are shown.}
+\end{figure}

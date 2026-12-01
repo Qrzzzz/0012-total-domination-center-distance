@@ -1,0 +1,118 @@
+{
+  "orbit3": {
+    "max_n_checked": 170,
+    "min_n_lb": 170,
+    "surviving_abcd_tuples": 94456,
+    "checked_inner_tuples": 41,
+    "solution_count": 2,
+    "elapsed_seconds": 12.394,
+    "solutions": [
+      {
+        "n_lb": 170,
+        "S_upper_minus_3M": 2,
+        "a": 21,
+        "b": 0,
+        "c": 0,
+        "d": 40,
+        "x11": 21,
+        "x12": 0,
+        "z11": 21,
+        "w12": 0,
+        "z21": 0,
+        "in_a2": 1,
+        "in_b1": 0,
+        "in_b2": 0
+      },
+      {
+        "n_lb": 170,
+        "S_upper_minus_3M": 4,
+        "a": 22,
+        "b": 0,
+        "c": 0,
+        "d": 38,
+        "x11": 22,
+        "x12": 0,
+        "z11": 22,
+        "w12": 0,
+        "z21": 0,
+        "in_a2": 1,
+        "in_b1": 0,
+        "in_b2": 0
+      }
+    ]
+  },
+  "orbit4": {
+    "max_n_checked": 170,
+    "min_n_lb": 170,
+    "surviving_abcd_tuples": 185244,
+    "checked_inner_tuples": 359,
+    "solution_count": 4,
+    "elapsed_seconds": 17.276,
+    "solutions": [
+      {
+        "n_lb": 170,
+        "S_upper_minus_3M": 2,
+        "a": 0,
+        "b": 21,
+        "c": 40,
+        "d": 0,
+        "x11": 0,
+        "x12": 21,
+        "z11": 0,
+        "w12": 21,
+        "z21": 0,
+        "in_a2": 0,
+        "in_b1": 0,
+        "in_b2": 1
+      },
+      {
+        "n_lb": 170,
+        "S_upper_minus_3M": 4,
+        "a": 0,
+        "b": 22,
+        "c": 38,
+        "d": 0,
+        "x11": 0,
+        "x12": 22,
+        "z11": 0,
+        "w12": 22,
+        "z21": 0,
+        "in_a2": 0,
+        "in_b1": 0,
+        "in_b2": 1
+      },
+      {
+        "n_lb": 170,
+        "S_upper_minus_3M": 2,
+        "a": 21,
+        "b": 0,
+        "c": 0,
+        "d": 40,
+        "x11": 21,
+        "x12": 0,
+        "z11": 21,
+        "w12": 0,
+        "z21": 0,
+        "in_a2": 1,
+        "in_b1": 0,
+        "in_b2": 0
+      },
+      {
+        "n_lb": 170,
+        "S_upper_minus_3M": 4,
+        "a": 22,
+        "b": 0,
+        "c": 0,
+        "d": 38,
+        "x11": 22,
+        "x12": 0,
+        "z11": 22,
+        "w12": 0,
+        "z21": 0,
+        "in_a2": 1,
+        "in_b1": 0,
+        "in_b2": 0
+      }
+    ]
+  }
+}

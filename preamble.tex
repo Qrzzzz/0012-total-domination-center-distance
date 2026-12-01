@@ -1,0 +1,16 @@
+\usepackage[margin=1.10in,footskip=24pt]{geometry}
+\usepackage{amssymb,booktabs,tikz}
+\usepackage[hidelinks,pdfusetitle,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ecc}{\operatorname{ecc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\avg}{\overline d_C}
+\newcommand{\Hp}{H^+}
+\makeatletter
+\def\@settitle{\begin{center}\normalfont\Large\bfseries\@title\end{center}}
+\def\@setauthors{\begingroup\andify\authors
+  \begin{center}\normalfont\small\authors\end{center}\endgroup}
+\makeatother

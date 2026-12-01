@@ -1,0 +1,13 @@
+orbit3: raw=2123555; multi-type=2123226; outer=94406; x-stage=3886; exact=3836996; positive=2; min n_lb=170
+   {"S_minus_3M_upper": 2, "a": 21, "a2_in_C": 1, "b": 0, "b1_in_C": 0, "b2_in_C": 0, "c": 0, "d": 40, "n_lower_bound": 170, "w12": 0, "x11": 21, "x12": 0, "z11": 21, "z21": 0}
+   {"S_minus_3M_upper": 4, "a": 22, "a2_in_C": 1, "b": 0, "b1_in_C": 0, "b2_in_C": 0, "c": 0, "d": 38, "n_lower_bound": 170, "w12": 0, "x11": 22, "x12": 0, "z11": 22, "z21": 0}
+orbit4: raw=2123555; multi-type=2123226; outer=185144; x-stage=6651; exact=914610; positive=4; min n_lb=170
+   {"S_minus_3M_upper": 2, "a": 0, "a2_in_C": 0, "b": 21, "b1_in_C": 0, "b2_in_C": 1, "c": 40, "d": 0, "n_lower_bound": 170, "w12": 21, "x11": 0, "x12": 21, "z11": 0, "z21": 0}
+   {"S_minus_3M_upper": 4, "a": 0, "a2_in_C": 0, "b": 22, "b1_in_C": 0, "b2_in_C": 1, "c": 38, "d": 0, "n_lower_bound": 170, "w12": 22, "x11": 0, "x12": 22, "z11": 0, "z21": 0}
+   {"S_minus_3M_upper": 2, "a": 21, "a2_in_C": 1, "b": 0, "b1_in_C": 0, "b2_in_C": 0, "c": 0, "d": 40, "n_lower_bound": 170, "w12": 0, "x11": 21, "x12": 0, "z11": 21, "z21": 0}
+   {"S_minus_3M_upper": 4, "a": 22, "a2_in_C": 1, "b": 0, "b1_in_C": 0, "b2_in_C": 0, "c": 0, "d": 38, "n_lower_bound": 170, "w12": 0, "x11": 22, "x12": 0, "z11": 22, "z21": 0}
+F1(21,40): n=170 m=271 connected=True C4-free=True gamma_t=4 rad=4 |C|=166 M=13695 S=41087 S-3M=2 graph6_sha256=e58e76989d9af090833cd4fe92883a59351b48928264da8e01e7f246eb8697d7
+F1(22,38): n=170 m=272 connected=True C4-free=True gamma_t=4 rad=4 |C|=166 M=13695 S=41089 S-3M=4 graph6_sha256=8598201cdfad89db3b41073cc49f47012f53bb185d55901308ec2b039ffe19ec
+F1(22,38)+u01u02: n=170 m=273 connected=True C4-free=True gamma_t=4 rad=4 |C|=166 M=13695 S=41086 S-3M=1 graph6_sha256=e21710e5e6e15ba06af95f9f07a9afc589c1e4a0459e8af6134653931ed1f006
+extra edge effect: {"U": {"S_change": -3, "changed_center_pairs": [{"base_distance": 2, "delta": -1, "new_distance": 1, "pair": ["u01", "u02"]}, {"base_distance": 3, "delta": -1, "new_distance": 2, "pair": ["u01", "v02"]}, {"base_distance": 3, "delta": -1, "new_distance": 2, "pair": ["u02", "v01"]}]}, "V": {"S_change": -3, "changed_center_pairs": [{"base_distance": 3, "delta": -1, "new_distance": 2, "pair": ["u01", "v02"]}, {"base_distance": 3, "delta": -1, "new_distance": 2, "pair": ["u02", "v01"]}, {"base_distance": 2, "delta": -1, "new_distance": 1, "pair": ["v01", "v02"]}]}, "two_distinct_index_pairs": {"S_change": -6, "changed_center_pair_count": 6}}
+wrote minimum_replicate.json and minimum_examples.g6 next to this script

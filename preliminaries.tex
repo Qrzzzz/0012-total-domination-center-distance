@@ -1,0 +1,50 @@
+\section{Spanning trees and Conjecture 268}\label{sec:268}
+
+The following argument gives in one place the known radius bound
+and the equality information we require. It follows the spanning
+tree approach of DeLaVi\~na et al. \cite[Lemmas 2--3 and
+Theorems 3--4]{dlpww}. Component-count preservation for a prescribed
+minimum total dominating set also appears in \cite[Lemma 3.1]{ma}.
+
+\begin{lemma}\label{lem:radius}
+If \(D\) is a minimum total dominating set of size \(t\) and \(G[D]\)
+has \(c\) components, then
+\[
+\rad(G)\le \lfloor t/2\rfloor+c\le 2\lfloor t/2\rfloor.
+\]
+If \(\rad(G)=t\), then \(t=2k\), every minimum total dominating set
+induces \(kK_2\), and \(C\) contains two adjacent vertices.
+\end{lemma}
+
+\begin{proof}
+Take a spanning tree of each component of \(G[D]\) and an edge from
+each vertex outside \(D\) to a chosen neighbor in \(D\). This is a
+spanning forest, and it can be extended to a spanning tree \(R\) of
+\(G\). Its restriction to \(D\) has exactly the original components.
+The set \(D\) remains total dominating. It is still minimum, since
+any total dominating set of a spanning subgraph also works in \(G\).
+
+For each component \(K\) of \(R[D]\), its closed neighborhood in
+\(R\) is a connected subtree of diameter at most \(|K|+1\).
+It intersects a diametral path in at most \(|K|+2\) vertices.
+These subtrees cover the path, so \(\diam(R)+1\le t+2c\).
+Also \(c\le\lfloor t/2\rfloor\), since each component has at least
+two vertices. Using the tree radius formula
+\(\rad(R)=\lceil\diam(R)/2\rceil\) and the monotonicity of distances
+under adding edges gives the assertion.
+
+In the equality case \(t\) is even, \(c=t/2\), and all components
+of \(G[D]\) are edges. Also \(\rad(R)=t\) and the diameter bound
+forces \(\diam(R)=2t-1\). The centers of an odd-diameter tree are
+adjacent \cite{jordan}. Both have eccentricity at most \(t\) in
+\(G\), so both are centers of \(G\).
+\end{proof}
+
+For any center pair \(d(u,v)\le r\). If \(r<\gamma_t\), this proves
+\(\avg<\gamma_t\). When \(r=\gamma_t\), Lemma~\ref{lem:radius}
+provides an adjacent pair in \(C\), of distance \(1<r\). Averaging
+then gives the strict inequality again. The one-center convention
+is immediate from \(\gamma_t\ge2\). Taking the floor of
+\(1+\avg<1+\gamma_t\) proves Conjecture 268. The transfer of
+radius-preserving tree centers is also useful for ordinary
+domination \cite{ordinary}.

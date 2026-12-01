@@ -1,0 +1,40 @@
+Throughout, graphs are finite, simple, undirected, connected, and
+have at least two vertices. Write \(d(u,v)\) for graph distance,
+\(\ecc(u)=\max_v d(u,v)\), \(r=\rad(G)=\min_v \ecc(v)\), and
+\(C=\{v:\ecc(v)=r\}\). Set
+\[
+ M=\binom{|C|}{2},\qquad S=\sum_{\{u,v\}\subseteq C}d(u,v),\qquad
+ \avg=S/M\quad (M>0).
+\]
+We use \(\avg=0\) when \(M=0\). A total dominating set contains a
+neighbor of every vertex, including each vertex in the set.
+Its minimum size is \(\gamma_t\) \cite{cdh}.
+
+Both conjectures were announced on February 23, 2007. Conjecture 268
+asserts \(\gamma_t\ge\lfloor1+\avg\rfloor\). Conjecture 269 asserts
+\begin{equation}\label{eq:conjecture}
+\gamma_t\ge\lceil1+\avg\rceil
+\end{equation}
+when \(G\) is \(C_4\)-free. Here
+\(C_4\)-free forbids a four-cycle even if it has chords. We put
+\(\Delta(G)=\avg-(\gamma_t-1)\), so a violation of the ceiling
+inequality is exactly \(\Delta(G)>0\).
+
+\begin{theorem}\label{thm:main}
+\leavevmode
+\begin{enumerate}
+\item Every graph in the stated domain satisfies \(\avg<\gamma_t\).
+In particular Conjecture 268 holds.
+\item Conjecture 269 is false. Every \(C_4\)-free counterexample has
+\(\gamma_t=r=4\) and contains a triangle and a vertex of degree 2.
+\item Over connected \(C_4\)-free graphs,
+\(\Delta(G)<1/30\), with supremum \(1/30\).
+Equivalently \(\avg<\gamma_t-29/30\) is strict and sharp.
+\item The smallest order is 170, with exactly three nonisomorphic
+counterexamples of that order, of sizes 271, 272, and 273.
+\end{enumerate}
+\end{theorem}
+
+The conjecture resolutions and the structural exclusion of larger
+total domination numbers are analytic. Assertions (3) and (4) use
+exact arithmetic after the analytic reduction to four dominators.

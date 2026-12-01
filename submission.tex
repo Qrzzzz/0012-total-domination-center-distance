@@ -1,0 +1,98 @@
+\documentclass[11pt,letterpaper]{amsart}
+\input{preamble}
+\title[Total domination and mean center distance]{Sharp Bounds on Total Domination and Mean Center Distance in Four-Cycle-Free Graphs}
+\author{Qirui Zhu}
+\author{Jiayuan Wang}
+\date{November 27, 2026}
+\subjclass[2020]{Primary 05C69. Secondary 05C12, 05C35}
+\keywords{Total domination, graph center, average distance, graph radius, four-cycle-free graph}
+
+\begin{document}
+\begin{abstract}
+Written on the Wall II Conjectures 268 and 269 compare the total
+domination number with one plus the mean distance between center
+vertices. We prove the floor inequality of Conjecture 268. We refute
+the ceiling inequality of Conjecture 269 by explicit infinite
+families of four-cycle-free planar graphs, one of which is
+2-connected and self-centered. A quotient on the edges of a minimum
+total dominating set reduces every counterexample to the case in
+which its total domination number and radius are both four. This
+gives the ceiling inequality for triangle-free and for
+minimum-degree-three graphs in the prescribed class. An exact
+finite calculation on the resulting neighborhood structure verifies
+the strict and sharp bound \(\overline d_C<\gamma_t-29/30\).
+It also establishes that the least counterexample order is 170
+and classifies the three counterexamples of that order.
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+\tableofcontents
+
+\section{Introduction}
+
+For a connected graph \(G\), the center records those vertices of
+minimum eccentricity. Their mutual distances, measured in \(G\),
+can differ substantially from the mean distance over all vertices.
+Bounds for the latter in terms of total domination were studied by
+DeLaVi\~na, Pepper, and Waller \cite{avg}. We study the center version
+proposed in two entries of \emph{Written on the Wall II}
+\cite[Conjectures 268--269]{wow}.
+
+\input{statements}
+
+\input{preliminaries}
+\input{families}
+\input{structure}
+\input{extremal}
+
+\section{Consequences and further questions}
+
+The regular case combines the minimum-degree statement with the
+small degrees. A connected 1-regular graph is \(K_2\). A connected
+2-regular graph is a cycle. Of the four-cycle-free cycles, \(C_3\)
+has center mean 1 and total domination number 2, and cycles of length
+at least 5 are covered by the girth statement. Connectivity at least
+three implies minimum degree at least three. The construction shows
+that planarity, even together with 2-connectivity and
+self-centeredness, permits violations. The 170-vertex witnesses
+include a planar member, and the sharpness sequence can be chosen
+planar. The order and quantitative bounds thus also apply sharply
+within the connected planar four-cycle-free class.
+
+The proof of Conjecture 268 gives a strict bound without the
+four-cycle restriction. Determining the largest possible real
+excess in that wider class is a separate problem. The classification
+given here concerns minimum order. It leaves open the classification
+of larger graphs whose excess is close to the supremum.
+
+\section*{Code and data availability}
+
+The \href{https://github.com/V0idream/ai-math-research/commit/eb6cef59f9f677ded9986d67c4b3ef5f830619a9}{pinned fourth-round record}
+contains the upstream certificate. The
+\href{https://github.com/V0idream/ai-math-research/commit/015a6a3bcca53db5998133286cdcb19ed40f3768}{pinned first independent audit}
+records the original construction checks. The repository is private.
+The reproduction archive accompanies this manuscript and contains the
+necessary graph data, exact verifiers, proof audit, and instructions
+for offline execution using Python's standard library. The enclosed
+verification logs state the commands and actual scopes. The
+conjecture resolutions themselves can be checked without code.
+
+\section*{Contributions and AI use}
+
+Qirui Zhu and Jiayuan Wang used AI systems in the research and
+prepared the results for submission. Jiayuan Wang coordinated the
+work, checked the three explicit 170-vertex counterexamples with a
+separate program, and proposed the matching-edge quotient radius
+argument and the spanning-tree equality structure used in
+Section~\ref{sec:structure}. Gemini developed the graph families,
+the conjecture proofs, and the successive structural and extremal
+arguments and certificate programs across four rounds. OpenAI Codex
+independently audited the proofs and the finite calculations,
+implemented separate verification, and prepared this manuscript.
+The manuscript was primarily AI-generated. The results are submitted
+for independent expert review.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\input{authors}
+\end{document}

@@ -1,0 +1,178 @@
+\section{Explicit counterexamples}\label{sec:families}
+
+For positive integers \(t,s\), begin with four vertices \(a_1,b_1,a_2,b_2\)
+and edges \(a_1b_1,a_2b_2\). Add \(t\) paths
+\(a_1p_iq_ia_2\) for \(1\le i\le t\), and \(s\) paths
+\(b_1u_jv_jb_2\) for \(1\le j\le s\). For each \(i\), add \(x_i\)
+adjacent to \(a_1,p_i\) and \(z_i\) adjacent to \(a_2,q_i\).
+All new vertices are distinct. Call the result \(H(t,s)\).
+Adding two fresh leaves \(\ell_1,\ell_2\) at \(a_1,a_2\), respectively,
+gives \(\Hp(t,s)\). These edge lists specify the graphs completely.
+The orders are \(4t+2s+4\) and \(4t+2s+6\), respectively. The
+two block types are shown in Figure~\ref{fig:construction}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line width=.6pt,vertex/.style={circle,fill=black,inner sep=1.65pt}]
+  \node[vertex,label=below left:$a_1$] (a1) at (0,2.20) {};
+  \node[vertex,label=below right:$a_2$] (a2) at (6.20,2.20) {};
+  \node[vertex,label=below left:$b_1$] (b1) at (0,0) {};
+  \node[vertex,label=below right:$b_2$] (b2) at (6.20,0) {};
+  \node[vertex,label=below:$p_i$] (p) at (1.75,2.20) {};
+  \node[vertex,label=below:$q_i$] (q) at (4.45,2.20) {};
+  \node[vertex,label=above:$x_i$] (x) at (.875,3.15) {};
+  \node[vertex,label=above:$z_i$] (z) at (5.325,3.15) {};
+  \node[vertex,label=below:$u_j$] (u) at (1.75,0) {};
+  \node[vertex,label=below:$v_j$] (v) at (4.45,0) {};
+  \node[vertex,label=above:$\ell_1$] (l1) at (-1.13,2.20) {};
+  \node[vertex,label=above:$\ell_2$] (l2) at (7.33,2.20) {};
+  \draw (a1)--(p)--(q)--(a2)--(b2)--(v)--(u)--(b1)--(a1);
+  \draw (a1)--(x)--(p) (a2)--(z)--(q);
+  \draw[dashed] (a1)--(l1) (a2)--(l2);
+  \node[above] at (3.10,2.30) {\small \(t\) copies};
+  \node[above] at (3.10,.10) {\small \(s\) copies};
+\end{tikzpicture}
+\caption{The two types of repeated blocks between the four shared hubs.
+The dashed leaf edges occur only in \(\Hp(t,s)\).}
+\label{fig:construction}
+\end{figure}
+
+\begin{theorem}\label{thm:properties}
+For \(t,s\ge1\), both graphs are simple, connected, and \(C_4\)-free and
+have total domination number \(4\). The graph \(H(t,s)\) is 2-connected.
+\end{theorem}
+
+\begin{proof}
+Simplicity follows from the edge lists. One path of each kind together
+with the two initial edges forms an 8-cycle. Add the other three-edge
+paths and then the two-edge paths through \(x_i,z_i\). Each added path
+has distinct old endpoints and fresh internal vertices. Deleting any
+one vertex from the enlarged graph leaves the old graph connected, or
+leaves it intact when the deleted vertex is new. Every surviving
+segment of the added path is still attached to an old endpoint.
+This proves 2-connectivity by induction. Adding leaves gives a
+connected graph.
+
+Before the \(x_i,z_i\) are added, a cycle avoiding the initial two
+edges uses two paths between the same pair of hubs and has length 6.
+All others use both initial edges and have length~8. In
+\(H(t,s)\), a cycle using \(x_i\) and the edge \(a_1p_i\) is the triangle
+on those vertices. Otherwise its segment \(a_1x_ip_i\) can be replaced
+by \(a_1p_i\). The same argument applies to \(z_i\). For a cycle other
+than one of the added triangles, all the replacements preserve
+distinctness of the surviving vertices and produce a simple cycle.
+Indeed, each replacement edge is distinct and cannot already be on
+the cycle. Thus a nontriangle cycle has length at least 6. The leaves
+are on no cycle.
+
+The open neighborhoods of the four hubs form a partition of the
+vertex set in both graphs. The hubs therefore totally dominate.
+Every total dominating set must meet all four parts in order to
+dominate the four hubs, so it has size at least 4.
+\end{proof}
+
+\subsection{Center distances and the witnesses}
+
+Write \(A_i=(p_i,x_i,q_i,z_i)\), \(B_j=(u_j,v_j)\).
+In \(H\), deleting the hubs leaves exactly these blocks. Between hubs,
+a three-edge path has weight 3 and a hub edge has weight 1. The
+triangular detours cannot improve those distances. Thus
+\[
+ d(a_1,a_2)=d(b_1,b_2)=3,\qquad
+ d(a_i,b_i)=1,\qquad d(a_i,b_{3-i})=4.
+\]
+In the vertex orders displayed above, the shortest lengths to first
+reach the two hubs of the block are
+\[
+ \begin{array}{c|l}
+  A_i\text{ to }(a_1,a_2)&(1,2),(1,3),(2,1),(3,1)\\
+  B_j\text{ to }(b_1,b_2)&(1,2),(2,1)
+ \end{array}
+\]
+Write the corresponding length as \(\lambda(v,h)\). Between distinct
+blocks the distance is
+\begin{equation}\label{eq:viahubs}
+ d(v,w)=\min_{h,k}\bigl\{\lambda(v,h)+d(h,k)+\lambda(w,k)\bigr\},
+\end{equation}
+where each hub ranges over the two of its own block. The first and last
+hubs on a path give the lower bound, and concatenating paths for a
+minimizing pair gives a walk attaining the upper bound. Within a block,
+take the smaller of the minimum in \eqref{eq:viahubs} and the distance
+along the internal path. For a block vertex and a fixed hub \(k\), use
+\(\min_h \{\lambda(v,h)+d(h,k)\}\).
+
+These rules give the frequency vectors in Table~\ref{tab:distances}.
+For example, the four rows of the \(A_i\)-to-\(B_j\) matrix are
+\((3,4),(3,4),(4,3),(4,3)\), so each such block pair gives four
+distances 3 and four distances 4.
+All distances in \(H\) are at most 4. Each block vertex has a vertex
+at distance 4 in every block of the other kind, and the hub pairs
+\(\{a_1,b_2\},\{a_2,b_1\}\) are at distance 4. Thus every eccentricity
+in \(H\) is 4, so its radius is 4 and \(C=V(H)\).
+
+The leaves in \(\Hp\) preserve distances between the original vertices.
+Every block vertex and each of \(a_1,a_2\) is within 3 of both \(a\)-hubs,
+so these vertices retain eccentricity 4. Each \(b_i\) has distance 5
+from the opposite leaf, and \(d(\ell_1,\ell_2)=5\). No distance exceeds
+5. Thus \(\Hp\) also has radius 4, and its center is the set of all
+block vertices and the two \(a\)-hubs.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Pairs counted per block choice & Number of choices & Counts at distances \(1,2,3,4\)\\
+\midrule
+Within one \(A\) block & \(t\) & \((3,2,1,0)\)\\
+Between distinct \(A\) blocks & \(\binom t2\) & \((0,8,6,2)\)\\
+Within one \(B\) block & \(s\) & \((1,0,0,0)\)\\
+Between distinct \(B\) blocks & \(\binom s2\) & \((0,2,2,0)\)\\
+Between \(A\) and \(B\) blocks & \(ts\) & \((0,0,4,4)\)\\
+The \(a\)-hubs to an \(A\) block & \(t\) & \((4,2,2,0)\)\\
+The \(a\)-hubs to a \(B\) block & \(s\) & \((0,2,2,0)\)\\
+The pair \(\{a_1,a_2\}\) & \(1\) & \((0,0,1,0)\)\\
+\midrule
+The \(b\)-hubs to an \(A\) block & \(t\) & \((0,4,2,2)\)\\
+The \(b\)-hubs to a \(B\) block & \(s\) & \((2,2,0,0)\)\\
+Remaining hub pairs & \(1\) & \((2,0,1,2)\)\\
+\bottomrule
+\end{tabular}
+\vspace{.35\baselineskip}
+\caption{Unordered center pairs. The first eight rows apply to both
+graphs. The last three apply to \(H\) only.}
+\label{tab:distances}
+\end{table}
+
+Taking the scalar product of each row with \((-2,-1,0,1)\) and
+applying its multiplicity gives \(S-3M\). With
+\(Q=4ts-s^2-3t^2\), the resulting exact sums are
+\begin{align}
+ S(\Hp)&=3\binom{4t+2s+2}{2}+Q-15t-3s, \label{eq:plus}\\
+ S(H)&=3\binom{4t+2s+4}{2}+Q-17t-9s-2. \label{eq:ordinary}
+\end{align}
+Since \(\gamma_t=4\), either graph violates \eqref{eq:conjecture}
+exactly when its \(S-3M\) is positive. In that case \(3< S/M\le4\),
+so the right-hand side is 5. In particular,
+\[
+ \begin{array}{lrrrrrr}
+   \text{Graph}& |V| & |E| & |C| & M & S & S-3M\\ \hline
+   \Hp(21,40)&170&271&166&13695&41087&2\\
+   H(35,62)&268&433&268&35778&107340&6
+ \end{array}
+\]
+These substitutions give the two promised counterexamples. Along
+\(s=2t\), the excesses are \(t(t-21)\) and \(t(t-35)-2\), respectively.
+They are positive for \(t\ge22\) in \(\Hp\) and \(t\ge36\) in \(H\).
+The orders increase, and for both sequences \(S/M\to97/32\).
+
+There is a planar embedding of either family. Start with a
+quadrilateral on the four hubs. Replace each of two opposite sides
+by the parallel three-edge routes drawn in a thin strip along that
+side. Each triangle can be inserted in a thin region alongside its
+designated edge. Adding the two leaves also preserves planarity.
+
+For a second limiting sequence put \(t=4m,s=7m\). Then
+\(w=2t+s=15m\), \(Q=w^2/15\), and in either family
+\(M=2w^2+O(w)\). The excess \(S-3M=Q+O(w)\) is positive for all
+sufficiently large \(m\). Thus \((S-3M)/M\longrightarrow 1/30\).

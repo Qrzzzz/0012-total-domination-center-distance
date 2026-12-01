@@ -1,0 +1,43 @@
+{
+  "group_order": 8,
+  "total_subsets": 16,
+  "orbits": [
+    {
+      "size": 2,
+      "representative": [
+        "x11",
+        "x12",
+        "y21",
+        "y22"
+      ]
+    },
+    {
+      "size": 8,
+      "representative": [
+        "x11",
+        "x12",
+        "y21",
+        "z11"
+      ]
+    },
+    {
+      "size": 4,
+      "representative": [
+        "x11",
+        "x12",
+        "z11",
+        "w12"
+      ]
+    },
+    {
+      "size": 2,
+      "representative": [
+        "x11",
+        "y22",
+        "w12",
+        "z21"
+      ]
+    }
+  ],
+  "orbit4_stabilizer_order": 2
+}

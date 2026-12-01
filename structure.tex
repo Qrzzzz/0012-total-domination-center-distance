@@ -1,0 +1,193 @@
+\section{Structure of every violation}\label{sec:structure}
+
+Suppose \(\avg>\gamma_t-1\). Since \(\avg\le r\le\gamma_t\),
+Lemma~\ref{lem:radius} forces \(r=\gamma_t=2k\). Fix a minimum
+total dominating set \(D\) and write \(G[D]=e_1\cup\cdots\cup e_k\)
+as an induced matching. Define the quotient \(H_D\) on these edges
+by joining \(e_i,e_j\) when \(d_G(e_i,e_j)\le3\), where the distance
+between two edges is the minimum between their endpoints.
+The closed neighborhoods of the edges cover \(G\). Overlap makes
+two edges have distance at most 2, and an edge across two
+neighborhoods makes their distance at most 3. A separation of the
+quotient would therefore separate \(G\), so \(H_D\) is connected.
+
+\begin{lemma}\label{lem:quotient}
+For any spanning tree \(T\) of \(H_D\),
+\(\rad(G)\le2\diam(T)+2\). At \(\rad(G)=2k\), every choice of
+shortest connectors for \(T\) forms a path on \(4k-2\) vertices
+together with the matching edges. Each connector has length 3,
+its internal vertices lie outside \(D\), and the internal vertex
+sets are disjoint. The quotient is a path or a cycle.
+\end{lemma}
+
+\begin{proof}
+For the radius bound, make an abstract tree by replacing each
+vertex of \(T\) by its matching edge and each tree edge by a
+shortest connector of length 2 or 3. Use separate internal
+copies even if their images in \(G\) coincide. Add a leaf copy
+of every vertex outside \(D\) at a chosen neighbor in \(D\).
+The resulting tree maps onto \(G\) with all edges preserved.
+A longest path in the tree has endpoints among the matching
+vertices and added leaves. Traversing \(q\) quotient links
+uses at most \(3q+(q+1)+2=4q+3\) edges. Taking its radius bounds
+the eccentricity of the image of a tree center in \(G\).
+This gives the claimed inequality.
+
+For equality, take the actual union \(K\subseteq G\) of the
+chosen connectors and \(G[D]\). It is connected with
+\(|V(K)|\le2k+2(k-1)=4k-2\). Take a spanning tree \(R\) of \(K\)
+and attach the remaining vertices as leaves at neighbors in
+\(D\), obtaining a spanning tree \(R'\) of \(G\). Then
+\[
+4k-1\le \diam(R')\le \diam(R)+2\le |V(K)|+1\le4k-1.
+\]
+Here the first step follows from \(\rad(R')\ge\rad(G)=2k\).
+Equality in the order count gives length 3 and two fresh internal
+vertices for every connector. The union \(K\) has \(4k-3\) edges,
+so is a tree, and its diameter \(4k-3\) certifies it is a path.
+At an edge of \(D\), any two incident connectors attach to its
+different endpoints, since an endpoint already has its matching
+edge in this path. In particular \(T\) has maximum degree 2.
+Three quotient edges incident to one vertex would be an acyclic
+star and extend to a spanning tree, which is impossible. The
+alternative follows from connectedness.
+\end{proof}
+
+Every quotient edge belongs to some spanning tree; hence all its
+edge distances are exactly 3. Other pairs have distance at least
+4. In particular the sets \(V_i=N_G[e_i]\) partition \(V(G)\),
+and any cross-edge joins adjacent quotient clusters. At a
+degree-two quotient vertex \(e_i=a_i b_i\), label the endpoints
+so that incoming connectors attach at \(a_i\) and outgoing ones
+at \(b_i\). These orientations hold for \emph{all} cross-edges.
+To see this, fix a connector for one of the two links. Any
+cross-edge of the other link gives a shortest connector via
+any incident hub of its crossing endpoint. The two links extend
+together to a tree, and the path condition forbids them attaching
+at the same hub. This also forbids a common neighbor of \(a_i\)
+and \(b_i\) from making a crossing edge.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line width=.55pt,dot/.style={circle,fill=black,inner sep=1.45pt}]
+\node[dot,label=above:$e_1$] (P1) at (0,1.0) {};
+\node[dot,label=above:$e_2$] (P2) at (1.0,1.0) {};
+\node[dot,label=above:$e_{k-1}$] (P3) at (3.15,1.0) {};
+\node[dot,label=above:$e_k$] (P4) at (4.25,1.0) {};
+\draw (P1)--(P2) (P3)--(P4);
+\draw[dotted] (P2)--(P3);
+\node at (2.125,-.02) {Path quotient};
+\node[dot,label=above:$e_1$] (C1) at (6.5,1.85) {};
+\node[dot,label=above:$e_2$] (C2) at (8.8,1.85) {};
+\node[dot,label=below:$e_3$] (C3) at (8.8,.54) {};
+\node[dot,label=below:$e_k$] (C4) at (6.5,.54) {};
+\draw (C1)--(C2)--(C3) (C4)--(C1);
+\draw[dotted] (C3)--(C4);
+\node at (7.65,-.02) {Cycle quotient};
+\end{tikzpicture}
+\caption{Longer path and cycle quotients. Each vertex represents a
+matching edge, and each link lifts to a three-edge connector. Dotted
+runs indicate the intermediate links.}
+\label{fig:quotient}
+\end{figure}
+
+\subsection{Path quotients}
+
+Assume \(H_D=P_k\), \(k\ge3\), with clusters in order. For an
+internal \(i\), put the earlier clusters and the exclusive
+neighbors of \(a_i\) on the left of \(e_i\), and the later
+clusters and exclusive neighbors of \(b_i\) on the right.
+Include \(a_i\) and \(b_i\) in the left and right sides,
+respectively. A four-cycle would be formed by an edge joining the
+two exclusive parts within \(V_i\), or by an edge from a common
+neighbor to one of those parts. Thus every path from the left
+to the right must pass through \(a_i\) before reaching \(b_i\).
+A common neighbor allows a two-step passage instead of the edge,
+but never shortens a geodesic. Therefore
+\begin{equation}\label{eq:separator}
+d(u,v)=d(u,a_i)+1+d(b_i,v)
+\end{equation}
+for \(u\) on the left and \(v\) on the right: a path gives the
+lower bound, and a concatenated walk gives the upper bound.
+
+Use a path from Lemma~\ref{lem:quotient}, with matching edges
+in quotient order and connectors \(b_i p_i q_i a_{i+1}\).
+If \(k=2m+1\), the left hub of the middle matching edge,
+\(a_{m+1}\), is within \(2k-2\) of all left matching endpoints
+along this path, and hence within \(2k-1\) of all left vertices.
+Its common neighbors are at distance 1. Radius \(2k\) gives a
+right-hand witness \(z\) with \(d(a_{m+1},z)\ge2k\). For a vertex
+in an earlier cluster, its distance to \(a_{m+1}\) is at least
+2, so \eqref{eq:separator} excludes it from the center. Reflecting
+the argument gives \(C\subseteq V_{m+1}\), where all distances
+are at most 3.
+
+If \(k=2m\ge4\), the middle connector vertices \(p_m,q_m\) are
+adjacent. The distance along the path from \(p_m\) to any matching
+endpoint on its side is at most \(2k-2\), and to any on the far
+side at most \(2k-1\). Its eccentricity is \(2k\) and the far side
+contains a witness \(z\) at that distance. Thus \(d(b_m,z)\ge2k-1\).
+Equation \eqref{eq:separator} at \(i=m\) rules out earlier clusters,
+since their vertices are at distance at least 2 from \(a_m\).
+Reflection using \(q_m\) rules out the later clusters. Hence
+\(C\subseteq V_m\cup V_{m+1}\). Across these two clusters the
+distance is at most \(2+3+2=7\le2k-1\), and within one at most 3.
+This excludes a positive excess in both parity cases.
+
+\subsection{Cycle quotients}
+
+Suppose \(H_D=C_k\), \(k\ge3\). Each pair of quotient edges lies
+in a common spanning tree. Thus the full system of connectors has
+pairwise disjoint internal vertices and uses different endpoints
+at every matching edge. The lifted cycle \(L\) has length \(4k\).
+Its positions in cyclic order are \(a_i,b_i,p_i,q_i\), where
+\(q_i\in V_{i+1}\). Any cycle vertex whose antipode on \(L\) is
+outside \(D\) is within \(2k-1\) of all of \(D\). It is therefore
+central. For odd \(k\) this includes all of \(D\), and for even
+\(k\) it includes \(p_i,q_i\) for every \(i\). In either case
+\(n_i=|C\cap V_i|\ge2\).
+
+Within a cluster, distances are at most 3. At cyclic quotient
+distance \(j\), matching endpoints on the lifted cycle are within
+\(4j+1\), so two cluster vertices are within \(4j+3\).
+For \(j<\lfloor k/2\rfloor\) this gives at most \(2k-1\).
+In the remaining cluster pairs, center distances are bounded by
+\(2k\), with excess at most 1. Every cluster has at most two
+farthest clusters, so \(2n_i n_j\le n_i^2+n_j^2\) bounds their
+total positive contribution by \(\sum_i n_i^2\).
+For \(k\ge4\) we obtain
+\[
+S-(2k-1)M\le
+\sum_i n_i\bigl(-(k-3)n_i+(k-2)\bigr)\le0.
+\]
+The last step uses \(n_i\ge2\). For \(k=4\) the middle expression
+can vanish, which suffices. The central connector edges also give
+strict negative terms from nearer clusters.
+
+For \(k=3\), split \(C\) into \(D\) and the remaining core with
+cluster sizes \(r_i\) and total \(r_0\). On the 12-cycle, the
+three matching-edge pairs have distance 1, three other hub pairs
+have distance at most 3, six at most 4, and three at most 5.
+Their total excess relative to 5 is at most \(-24\). A remaining
+vertex is adjacent to a hub and its distances to the six hubs
+are bounded, in a suitable order, by \(1,2,4,5,5,6\). Its
+aggregate excess against the hubs is at most \(-7\).
+Within the remaining core the excess is at most
+\[
+\sum_{i<j}r_i r_j-2\sum_i\binom{r_i}{2}
+=r_0+\tfrac12 r_0^2-\tfrac32\sum_i r_i^2\le r_0.
+\]
+The total is at most \(-24-6r_0\). This completes the cycle case.
+
+\subsection{The remaining small quotients}
+
+If \(k=1\), a dominating edge \(uv\) has at most one common
+neighbor in a \(C_4\)-free graph. When \(r=2\), both exclusive
+neighbor sets are nonempty. A four-cycle would be formed by
+any edge between the exclusive sets or from either to a common
+neighbor. Thus each exclusive vertex has an opposite exclusive
+vertex at distance 3, while \(u,v\) and their common neighbor,
+if present, are centers. The centers form a clique, so
+\(\avg\le1\). When \(r=1\), all centers are universal and the
+same bound holds. Consequently a violation requires \(k=2\),
+that is \(\gamma_t=r=4\).

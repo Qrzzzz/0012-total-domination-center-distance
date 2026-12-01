@@ -1,0 +1,93 @@
+{
+  "tested_graphs": [
+    {
+      "name": "F1(21,40)",
+      "n": 170,
+      "m": 271,
+      "rad": 4,
+      "center_size": 166,
+      "M": 13695,
+      "S": 41087,
+      "S_minus_3M": 2,
+      "counterexample": true
+    },
+    {
+      "name": "F1(21,40)+u0u1",
+      "n": 170,
+      "m": 272,
+      "rad": 4,
+      "center_size": 166,
+      "M": 13695,
+      "S": 41084,
+      "S_minus_3M": -1,
+      "counterexample": false
+    },
+    {
+      "name": "F1(22,38)",
+      "n": 170,
+      "m": 272,
+      "rad": 4,
+      "center_size": 166,
+      "M": 13695,
+      "S": 41089,
+      "S_minus_3M": 4,
+      "counterexample": true
+    },
+    {
+      "name": "F1(22,38)+u0u1",
+      "n": 170,
+      "m": 273,
+      "rad": 4,
+      "center_size": 166,
+      "M": 13695,
+      "S": 41086,
+      "S_minus_3M": 1,
+      "counterexample": true
+    },
+    {
+      "name": "F1(22,38)+v0v1",
+      "n": 170,
+      "m": 273,
+      "rad": 4,
+      "center_size": 166,
+      "M": 13695,
+      "S": 41086,
+      "S_minus_3M": 1,
+      "counterexample": true
+    },
+    {
+      "name": "F1(22,38)+u0u1+u2u3",
+      "n": 170,
+      "m": 274,
+      "rad": 4,
+      "center_size": 166,
+      "M": 13695,
+      "S": 41083,
+      "S_minus_3M": -2,
+      "counterexample": false
+    },
+    {
+      "name": "F1(22,38)+u0u1+v2v3",
+      "n": 170,
+      "m": 274,
+      "rad": 4,
+      "center_size": 166,
+      "M": 13695,
+      "S": 41083,
+      "S_minus_3M": -2,
+      "counterexample": false
+    },
+    {
+      "name": "F1(22,38)+u0u1+v1v2",
+      "n": 170,
+      "m": 274,
+      "rad": 4,
+      "center_size": 166,
+      "M": 13695,
+      "S": 41083,
+      "S_minus_3M": -2,
+      "counterexample": false
+    }
+  ],
+  "exact_isomorphism_classes_at_n170": 3
+}
