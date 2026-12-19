@@ -2,7 +2,7 @@
 
 Reproduction materials for *Sharp Bounds on Total Domination and Mean Center Distance in Four-Cycle-Free Graphs* by Qirui Zhu and Jiayuan Wang.
 
-This repository mirrors all 28 files from the public Hexagon v1 source package. The preprint resolves Written on the Wall II Conjectures 268 and 269. It proves the floor inequality, gives four-cycle-free planar counterexamples to the ceiling inequality, and establishes that the minimum counterexample order is 170 with exactly three isomorphism classes. Analytic reductions and exact finite certificates establish the sharp strict excess bound of 1/30 and the minimum-order classification. [Preprint and provenance](https://hexagonmath.org/2611.01277v1) 路 [PDF](https://hexagonmath.org/pdf/2611.01277v1) 路 [aiXiv index](https://aixiv.online/abs/2611.03393).
+This repository mirrors all 28 files from the public Hexagon v1 source package. The preprint resolves Written on the Wall II Conjectures 268 and 269. It proves the floor inequality, gives four-cycle-free planar counterexamples to the ceiling inequality, and establishes that the minimum counterexample order is 170 with exactly three isomorphism classes. Analytic reductions and exact finite certificates establish the sharp strict excess bound of 1/30 and the minimum-order classification. [Preprint and provenance](https://hexagonmath.org/2611.01277v1) · [PDF](https://hexagonmath.org/pdf/2611.01277v1) · [aiXiv index](https://aixiv.online/abs/2611.03393).
 
 ## Versions and independent checks
 
