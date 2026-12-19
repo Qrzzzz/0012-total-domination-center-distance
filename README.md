@@ -2,9 +2,29 @@
 
 Reproduction materials for *Sharp Bounds on Total Domination and Mean Center Distance in Four-Cycle-Free Graphs* by Qirui Zhu and Jiayuan Wang.
 
-This repository mirrors all 28 files from the public Hexagon v1 source package. The preprint resolves Written on the Wall II Conjectures 268 and 269. It proves the floor inequality, gives four-cycle-free planar counterexamples to the ceiling inequality, and establishes that the minimum counterexample order is 170 with exactly three isomorphism classes. Analytic reductions and exact finite certificates establish the sharp strict excess bound of 1/30 and the minimum-order classification. [Preprint and provenance](https://hexagonmath.org/2611.01277v1) · [PDF](https://hexagonmath.org/pdf/2611.01277v1) · [aiXiv index](https://aixiv.online/abs/2611.03393).
+This repository mirrors all 28 files from the public Hexagon v1 source package. The preprint resolves Written on the Wall II Conjectures 268 and 269. It proves the floor inequality, gives four-cycle-free planar counterexamples to the ceiling inequality, and establishes that the minimum counterexample order is 170 with exactly three isomorphism classes. Analytic reductions and exact finite certificates establish the sharp strict excess bound of 1/30 and the minimum-order classification. [Preprint and provenance](https://hexagonmath.org/2611.01277v1) 路 [PDF](https://hexagonmath.org/pdf/2611.01277v1) 路 [aiXiv index](https://aixiv.online/abs/2611.03393).
 
-## Replay the evidence
+## Versions and independent checks
+
+The [Zenodo preprint of 2 December 2026](https://doi.org/10.5281/zenodo.24724579) has a [concept DOI for all versions](https://doi.org/10.5281/zenodo.24724578). The [original mirror](https://github.com/Qrzzzz/0012-total-domination-center-distance/tree/f06e522086b88b9aa8e6f783d01b140fbf7f7c22) and its 28 checksummed files are preserved. The following tests are separate from the original release.
+
+~~~sh
+python -B checks/check.py
+python -B checks/FINAL_GRAPH_CROSSCHECK.py anc/certificates/witnesses
+~~~
+
+The first command needs only the standard library. It checks the family formulas for 499,000 parameter choices, tests integer rounding and ties, and computes distances in 172 constructed graphs. The second uses NetworkX (tested with 3.7) to check distance counts, 36 family instances, planarity and the four graph6 witnesses. These finite tests do not establish a global extremum. The additional checks were prepared with OpenAI Codex.
+
+| Order | Edges | Center size | Total domination number | Sum of center distances | Excess over three times the pair count |
+|---:|---:|---:|---:|---:|---:|
+| 170 | 271 | 166 | 4 | 41087 | 2 |
+| 170 | 272 | 166 | 4 | 41089 | 4 |
+| 170 | 273 | 166 | 4 | 41086 | 1 |
+| 268 | 433 | 268 | 4 | 107340 | 6 |
+
+The [UHD catalog comments](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/comments.json) credit Jiayuan Wang and Qirui Zhu with the submitted counterexample to No. 269. The [Formal Conjectures declaration](https://github.com/google-deepmind/formal-conjectures/blob/836bc68103eb087a7f5c480da2d3be9f6392c6ff/FormalConjectures/WrittenOnTheWallII/GraphConjecture269.lean) describes their construction. Skyler Niedzielski independently formalized the 271-edge example in Lean, as recorded in [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000057&version=1) and linked in [PR #10782](https://github.com/google-deepmind/formal-conjectures/pull/10782). The formal refutation uses an upper bound of four on total domination. Its scope is this single example. The general results and minimum-order classification require separate arguments.
+
+## Replay the original evidence
 
 Run from the repository root with Python 3.12 or 3.13. The replay uses the Python standard library and works offline after cloning.
 
