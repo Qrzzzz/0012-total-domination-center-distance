@@ -1,6 +1,14 @@
 # Total domination and mean center distance
 
-Reproduction materials for *Sharp Bounds on Total Domination and Mean Center Distance in Four-Cycle-Free Graphs* by Qirui Zhu and Jiayuan Wang.
+**Latest preprint (v4, 19 December 2026)**
+
+Qirui Zhu and Jiayuan Wang, *Total domination and mean center distance in four-cycle-free graphs*.
+
+DOI [10.5281/zenodo.25424872](https://doi.org/10.5281/zenodo.25424872) | [PDF](https://zenodo.org/records/25424872/files/0012-preprint.pdf?download=1) | [LaTeX source](https://zenodo.org/records/25424872/files/0012-source.zip?download=1)
+
+Version 4 gives exact bounds at every order admitting a counterexample to Written on the Wall II No. 269. It replaces the earlier computational extremal arguments with analytic proofs.
+
+## Historical source mirror
 
 This repository mirrors all 28 files from the public Hexagon v1 source package. The preprint resolves Written on the Wall II Conjectures 268 and 269. It proves the floor inequality, gives four-cycle-free planar counterexamples to the ceiling inequality, and establishes that the minimum counterexample order is 170 with exactly three isomorphism classes. Analytic reductions and exact finite certificates establish the sharp strict excess bound of 1/30 and the minimum-order classification. [Preprint and provenance](https://hexagonmath.org/2611.01277v1) · [PDF](https://hexagonmath.org/pdf/2611.01277v1) · [aiXiv index](https://aixiv.online/abs/2611.03393).
 
@@ -50,6 +58,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build submission.te
 
 ## Citation and license
 
-Cite Qirui Zhu and Jiayuan Wang, *Sharp Bounds on Total Domination and Mean Center Distance in Four-Cycle-Free Graphs*, Hexagon 2611.01277v1, 29 November 2026. The preprint documents the substantive roles of Google Gemini and OpenAI Codex. [Record](https://hexagonmath.org/2611.01277v1).
+For the revised results, cite Qirui Zhu and Jiayuan Wang, *Total domination and mean center distance in four-cycle-free graphs*, v4, Zenodo, 19 December 2026. DOI [10.5281/zenodo.25424872](https://doi.org/10.5281/zenodo.25424872).
+
+For the original mirror, cite Qirui Zhu and Jiayuan Wang, *Sharp Bounds on Total Domination and Mean Center Distance in Four-Cycle-Free Graphs*, Hexagon 2611.01277v1, 29 November 2026. The preprint documents the substantive roles of Google Gemini and OpenAI Codex. [Record](https://hexagonmath.org/2611.01277v1).
 
 The 28 items listed in the checksum manifest are reproduced byte for byte under the original [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). The root README, checksum manifest, replay runner and Git settings were added for this mirror.
